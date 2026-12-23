@@ -14,15 +14,18 @@ source /usr/share/yunohost/helpers
 _ynh_agendav_find_caldav_app > /dev/null
 
 #=================================================
+# ENSURE DOWNWARD COMPATIBILITY
+#=================================================
+ynh_script_progression "Ensuring downward compatibility..."
+
+ynh_app_setting_set_default --key=session_key --value="$(openssl rand -hex 32)"
+
+#=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
 ynh_setup_source --dest_dir="$install_dir"
-
-chmod 750 "$install_dir"
-chmod -R o-rwx "$install_dir"
-chown -R "$app:www-data" "$install_dir"
 
 #=================================================
 # REAPPLY SYSTEM CONFIGURATIONS
@@ -46,14 +49,6 @@ ynh_config_add_logrotate
 #=================================================
 ynh_script_progression "Updating a configuration file..."
 
-# Generate the session encryption key if it does not exist yet (installs predating the
-# managed key relied on the var/session.key fallback, which is not writable here)
-if [ -z "${session_key:-}" ]; then
-    session_key=$(openssl rand -hex 32)
-    ynh_app_setting_set --app="$app" --key=session_key --value="$session_key"
-fi
-
-# Copy and set AgenDAV configuration (dies if no CalDAV backend is installed)
 _ynh_agendav_config_settings
 
 #=================================================
