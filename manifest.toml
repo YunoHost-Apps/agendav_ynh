@@ -7,7 +7,7 @@ name = "AgenDAV"
 description.en = "CalDAV web client"
 description.fr = "Client web pour CalDAV"
 
-version = "3.4.0~ynh1"
+version = "4.0.0~ynh1"
 
 maintainers = ["madtibo"]
 
@@ -51,8 +51,8 @@ ram.runtime = "10M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/agendav/agendav/releases/download/3.4.0/agendav-3.4.0.tar.gz"
-    sha256 = "38fca19564ad377bba4fca12a8cd4aac356d253a639a801517d9f9fc3b9a70f9"
+    url = "https://github.com/agendav/agendav/releases/download/4.0.0/agendav-4.0.0.tar.gz"
+    sha256 = "660f26e66d2b3b16bcf30b5071fea7a5e6cf719097416344e1381d476c108f32"
     autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
