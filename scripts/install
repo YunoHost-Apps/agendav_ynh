@@ -11,21 +11,24 @@ source /usr/share/yunohost/helpers
 # CHECK FOR A CALDAV BACKEND
 #=================================================
 
-# _ynh_agendav_config_settings needs a Baikal or Radicale install further down.
-# Probe for it here so a missing backend aborts before ynh_setup_source replaces
-# the tree, rather than half-way through with settings.php already gone.
 _ynh_agendav_find_caldav_app > /dev/null
+
+#=================================================
+# INITIALIZE AND STORE SETTINGS
+#=================================================
+
+encryptkey=$(ynh_string_random --length=24)
+session_key=$(openssl rand -hex 32)
+
+ynh_app_setting_set --app="$app" --key=encryptkey --value="$encryptkey"
+ynh_app_setting_set --app="$app" --key=session_key --value="$session_key"
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
 ynh_script_progression "Setting up source files..."
 
-# Download, check integrity, uncompress and patch the source from manifest.toml
 ynh_setup_source --dest_dir="$install_dir"
-
-chmod -R o-rwx "$install_dir"
-chown -R "$app:www-data" "$install_dir"
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -48,16 +51,6 @@ ynh_config_add_logrotate
 # ADD A CONFIGURATION
 #=================================================
 ynh_script_progression "Adding a configuration file..."
-
-# Generate random encryption key
-encryptkey=$(ynh_string_random --length=24)
-
-ynh_app_setting_set --app="$app" --key=encryptkey --value="$encryptkey"
-
-# Generate the session encryption key (64 hex chars = 32 bytes, for sodium)
-session_key=$(openssl rand -hex 32)
-
-ynh_app_setting_set --app="$app" --key=session_key --value="$session_key"
 
 # Copy and set AgenDAV configuration (dies if no CalDAV backend is installed)
 _ynh_agendav_config_settings

@@ -11,9 +11,6 @@ source /usr/share/yunohost/helpers
 # CHECK FOR A CALDAV BACKEND
 #=================================================
 
-# _ynh_agendav_config_settings needs a Baikal or Radicale install further down.
-# Probe for it here so a missing backend aborts before ynh_setup_source replaces
-# the tree, rather than half-way through with settings.php already gone.
 _ynh_agendav_find_caldav_app > /dev/null
 
 #=================================================
@@ -21,9 +18,6 @@ _ynh_agendav_find_caldav_app > /dev/null
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-# Download, check integrity, uncompress the source from manifest.toml.
-# settings.php is regenerated below from the template + stored $encryptkey, so it
-# is intentionally not --kept: the pre-3.0 (Silex) format is incompatible anyway.
 ynh_setup_source --dest_dir="$install_dir"
 
 chmod 750 "$install_dir"
