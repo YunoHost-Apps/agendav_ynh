@@ -34,13 +34,12 @@ return [
     'session.encryption.key' => '__SESSION_KEY__',
 
     // Log path
-    'log.path' => '/var/log/__APP__/',
+    'log.file' => '/var/log/__APP__/',
     'log.level' => 'INFO',
 
     // CalDAV server
     'caldav.baseurl' => '__CALDAV_BASEURL__',
     'caldav.baseurl.public' => 'https://__CALDAV_DOMAIN__',
-    'caldav.publicurls' => true,
     'caldav.authmethod' => 'basic',
     'caldav.certificate.verify' => false,
 
